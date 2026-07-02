@@ -20,8 +20,8 @@
 ```
 TenderJalanJawa/
 │
-├── frontend/
-│   ├── login.html          ← Halaman login & autentikasi
+├── project/
+│   ├── index.html          ← Halaman login & autentikasi
 │   ├── admin.html          ← Halaman Pokja Pemilihan (admin)
 │   ├── vendor.html         ← Halaman Portal Vendor
 │   ├── publik.html         ← Halaman Papan Transparansi Publik
@@ -45,16 +45,16 @@ TenderJalanJawa/
 ## Alur Navigasi Antar Halaman
 
 ```
-frontend/login.html
+project/index.html
     │
-    ├── admin123 / admin123 ──────────────────────→ frontend/admin.html
+    ├── admin123 / admin123 ──────────────────────→ project/admin.html
     │
-    ├── vendor01–vendor05 / VendorXX@2026 ────────→ frontend/vendor.html
+    ├── vendor01–vendor05 / VendorXX@2026 ────────→ project/vendor.html
     │
-    └── Masuk sebagai Publik ─────────────────────→ frontend/publik.html
+    └── Masuk sebagai Publik ─────────────────────→ project/publik.html
 ```
 
-Setiap halaman role dijaga oleh `Session.requireLogin([...])` di `frontend/js/session.js`,
+Setiap halaman role dijaga oleh `Session.requireLogin([...])` di `project/js/session.js`,
 jadi akses antar role **saling eksklusif**:
 
 - `admin.html` hanya bisa dibuka oleh role `admin`.
@@ -62,7 +62,7 @@ jadi akses antar role **saling eksklusif**:
   meski `admin.html` punya link tersembunyi (`display:none`) ke halaman ini.
 - `publik.html` bisa diakses oleh semua role (read-only monitoring).
 
-**State antar halaman** dikelola via `sessionStorage` melalui `frontend/js/session.js`.
+**State antar halaman** dikelola via `sessionStorage` melalui `project/js/session.js`.
 Variabel seperti `role`, `status`, `kual`, `vendors`, dan `winner` otomatis
 tersedia di setiap halaman tanpa perlu kirim ulang.
 
@@ -76,7 +76,7 @@ tersedia di setiap halaman tanpa perlu kirim ulang.
 - ETH Sepolia gratis: [sepoliafaucet.com](https://sepoliafaucet.com)
 
 ### Langkah
-1. Buka proyek menggunakan editor VS Code, masuk ke dalam folder `frontend`, lalu klik kanan pada berkas `login.html` → pilih *Open with Live Server*.
+1. Buka proyek menggunakan editor VS Code, masuk ke dalam folder `project`, lalu klik kanan pada berkas `index.html` → pilih *Open with Live Server*.
    > ⚠️ Jangan buka dengan `file://` — MetaMask butuh `http://`
 
 2. Login sesuai role:
@@ -97,7 +97,7 @@ tersedia di setiap halaman tanpa perlu kirim ulang.
 
 ## Update Contract Address
 
-Setelah redeploy di Remix IDE, ubah di `frontend/js/config.js`:
+Setelah redeploy di Remix IDE, ubah di `index/js/config.js`:
 
 ```javascript
 const contractAddress = "0x...ADDRESS_BARU...";
