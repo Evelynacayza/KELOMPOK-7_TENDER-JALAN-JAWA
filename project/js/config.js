@@ -8,7 +8,7 @@
    ================================================================ */
 
 // ⚠️ Update setelah redeploy kontrak di Remix!
-const contractAddress = "0x291072870280685A4B7B765A6F609f1e46Be4772";
+const contractAddress = "0x4241787454AC85E7366Fa49f9D5c6F03f98E0ff8";
 
 const contractABI = [
   { "inputs": [], "stateMutability": "nonpayable", "type": "constructor" },
